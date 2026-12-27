@@ -1,0 +1,21 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  orcamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: php --version
+      - name: Sintaxe
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Página e validação
+        run: php tests/orcamento.php --html

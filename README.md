@@ -1,71 +1,76 @@
-# Sistema de Orcamento V1
+# Sistema de Orçamento V1
 
-![Status](https://img.shields.io/badge/status-concluido-84A98C)
+![Status](https://img.shields.io/badge/status-concluído-4F7358)
 ![PHP](https://img.shields.io/badge/PHP-8.x-777BB4)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Gerador de orcamentos para freelancers com foco em `$_POST`, logica matematica e exibicao de dados.
+Gerador de orçamentos simples para freelancers, em PHP, HTML, CSS e JavaScript, sem banco de dados e sem dependências. Projeto de estudo com foco em `$_POST`, cálculo e exibição de dados.
 
-## Preview
-
-> 
-> Exemplo:
-> ![Preview](Sistema_Orcamento_V1/assets/images/Projeto_SistemaV1.gif)
+![Formulário preenchido ao lado do resumo do orçamento](docs/orcamento.webp)
 
 ## Funcionalidades
 
-- Calculo automatico do total (`valor_hora x horas_estimadas`)
-- Validacao de prazo (`data_fim` nao pode ser menor que `data_inicio`)
-- Campo de valor/hora com:
-  - Slider
-  - Digitacao manual sincronizada
-- Campo de descricao do servico com contador de caracteres
-- Resumo detalhado do orcamento
-- Exportacao em PDF (via janela de impressao)
-- Layout responsivo com boa experiencia em desktop e mobile
+- Total calculado automaticamente (`valor por hora × horas`).
+- Valor por hora no controle deslizante ou digitado, sempre sincronizados.
+- Prazo em dias, contando o primeiro e o último dia.
+- Resumo pronto para imprimir ou salvar em PDF pelo navegador.
+- Layout para computador e celular, com uso completo pelo teclado.
 
-## Estrutura do Projeto
+## Regras
 
-```text
-Sistema_Orcamento_V1/
-  index.php
-  README.md
-  assets/
-    css/
-      style.css
-    js/
-      script.js
-    docs/
-      notes.md
-    images/
+Tudo é validado no servidor. Com qualquer erro, o total e o PDF não aparecem.
+
+| Campo | Regra |
+|---|---|
+| Cliente e serviço | Obrigatórios, até 100 caracteres |
+| Descrição | Opcional, até 200 caracteres |
+| Valor por hora | De R$ 0 a R$ 200, de 5 em 5 |
+| Horas | Número inteiro, de 1 a 10.000 |
+| Datas | Opcionais; a entrega não pode ser anterior ao início |
+
+Nada é salvo: fechou a página, o orçamento some.
+
+## Como executar
+
+Com PHP 8.0 ou mais novo:
+
+```bash
+git clone https://github.com/PatrickCaramico/Sistema_Orcamento.git
+cd Sistema_Orcamento
+php -S localhost:8000
 ```
 
-## Como Executar
+Abra `http://localhost:8000`.
 
-1. Coloque a pasta em:
-   - `c:\xampp\htdocs\Sistema_Orcamento_V1`
-2. Inicie o Apache no XAMPP.
-3. Acesse:
-   - `http://localhost/Sistema_Orcamento_V1/`
+No XAMPP, clone o projeto dentro de `htdocs`, inicie o Apache e abra `http://localhost/Sistema_Orcamento/`.
 
----
+## Testes
 
-## Documentacao Completa
+Em Linux ou macOS (no GitHub, rodam a cada PR):
 
-A documentacao detalhada do projeto esta em:
+```bash
+php tests/orcamento.php
+```
 
-- `Sistema_Orcamento_V1/README.md`
+## Estrutura
 
-Historico de evolucao (changelog/notas):
+```text
+index.php               # página
+orcamento.php           # validação e cálculo
+assets/                 # CSS e JavaScript
+docs/                   # captura de tela e protótipo
+tests/orcamento.php
+CHANGELOG.md
+```
 
-- `Sistema_Orcamento_V1/assets/docs/notes.md`
+## Status
+
+Concluído. Não recebe novas funcionalidades.
 
 ## Autor
 
-**Patrick Souza**  
-Feito com foco em aprendizado pratico e portfolio.
+**Patrick Souza**: [GitHub](https://github.com/PatrickCaramico) · [LinkedIn](https://www.linkedin.com/in/patrickcaramico/)
 
-## Licenca
+## Licença
 
-MIT
+[MIT](LICENSE)
